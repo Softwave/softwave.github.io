@@ -5,7 +5,7 @@
     <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>fib.c</title>
-    <link rel="stylesheet" href="/style/style.css?v=1.2">
+    <link rel="stylesheet" href="/style/style.css?v=1.6">
     <!-- Icons -->
     <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
@@ -100,7 +100,7 @@
 			</header>
 			<main>
 				<h1>fib.c <img src="/img/gif/purpledolphin.gif" alt="file icon" class="inline-icon"></h1>
-<p><strong>Last Updated: 19 June 2026</strong></p>
+<p><strong>Last Updated: 1 December 2026</strong></p>
 <div class="article-image"><img
 	src="/img/fibScreen1.png"
 	alt="fib.c screenshot"
@@ -109,12 +109,48 @@
 />
 </div>
 <p>One of my most popular YouTube videos is my demonstration of a fast Fibonacci number finder in C. The code is available below and <a href="https://github.com/Softwave/fib.c">on GitHub</a>. With clever programming (and with <a href="https://gmplib.org/">GMP -- the GNU Multiple Precision Arithmetic Library</a>, as well as refinements from others), this program can calculate,  <em>and print out,</em> Fibonacci numbers with millions of digits in fractions of a second. The algorithm is based on the fast doubling method, which allows us to compute Fibonacci numbers in logarithmic time. Ie: <em>O log n</em>.</p>
-<p>The results speak for themselves. The <em>100 millionth</em> fibonacci number is calculated and printed to standard out in 1.46 seconds on my machine.</p>
-<p>This is a number with over <strong>20 million digits</strong>, and that if we pipe to a file yeilds us a twenty megabyte text file.</p>
-<p>If we search for the <em>five billionth</em> Fibonacci number, we get a number with over <strong>1.04 billion digits</strong>. It takes just 1 minute and 56 seconds to calculate and print this <em>almighty number</em>, and the resulting text file is over a full gigabyte in size.</p>
+<p>The results speak for themselves. The <em>100 millionth</em> fibonacci number is calculated and printed to standard out in <strong>0.38~</strong> seconds on my machine.</p>
+<p>This is a number with <strong>20,898,764</strong> digits, and if we pipe it to a file it yields a twenty megabyte text file.</p>
+<p>If we search for the <em>five billionth</em> Fibonacci number, we get a number with <em>1,044,938,201</em> digits. It takes just <em>39~ seconds</em> to calculate this <em>almighty number</em>, which is over a gigabyte if piped to a file.</p>
 <p>Developed on Linux and cross-compiled to Windows and MS-DOS.</p>
-<h2>Video Demo <img src="/img/gif/film3.gif" alt="file icon" class="inline-icon"></h2>
-<iframe width="560" height="315" src="https://www.youtube.com/embed/cmshJmQ6o90?si=N2sMcDPmc9MibcPw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<h2>Usage <img src="/img/gif/film3.gif" alt="file icon" class="inline-icon"></h2>
+<p>To run: <code>fib &lt;nth Fibonacci number&gt;</code> (prints the number only)</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Long form</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-s</code></td>
+<td><code>--silent</code></td>
+<td>Don't print the output number.</td>
+</tr>
+<tr>
+<td><code>-t</code></td>
+<td><code>--time</code></td>
+<td>Print calc time.</td>
+</tr>
+<tr>
+<td><code>-d</code></td>
+<td><code>--digits</code></td>
+<td>Print digit count.</td>
+</tr>
+</tbody>
+</table>
+<p>Params can be mixed and combined (ex: <code>fib -std 1000000</code>).</p>
+<h2>Building <img src="/img/gif/sparkles.gif" alt="file icon" class="inline-icon"></h2>
+<p><strong>Build on UNIX</strong> <em>(requires GMP)</em>: <code>gcc fib.c -o fib -lgmp -O3</code></p>
+<p><strong>Cross-build for Windows from UNIX</strong> <em>(requires w64-mingw32 &amp; mingw64-gmp)</em>: <code>x86_64-w64-mingw32-gcc fib.c -o fib.exe libgmp-10.dll -O3</code></p>
+<p><strong>Build for MS-DOS</strong> <em>(requires djgpp and GMP for it)</em>: <code>gcc fibdos.c -o fibdos.exe -lgmp -O3 -std=gnu99</code></p>
+<h2>Download <img src="/img/gif/pink file icon.png" alt="file icon" class="inline-icon"></h2>
+<p><a href="https://github.com/Softwave/fib.c" class="button" target="_blank"><img src="/img/gif/science_wm.png" class="button-icon">Download Source</a></p>
+<p><a href="https://drive.google.com/file/d/1sYN0X5hVxnfEZobiyXHsx5r253bnV6Pg/view?usp=drive_link" class="button" target="_blank"><img src="/img/gif/msdos_16x16.png" class="button-icon">MS-DOS Binary</a></p>
+<p><a href="https://drive.google.com/file/d/18uQBKYxPJYYhvzIIds5Tq3at2DT7DxEC/view?usp=drive_link" class="button" target="_blank"><img src="/img/gif/linux_wm.png" class="button-icon">Linux Binary</a></p>
+<p><a href="https://drive.google.com/file/d/12e7mqJZPFXmRLF5uL7Wom0XfYlXvEQFy/view?usp=drive_link" class="button" target="_blank"><img src="/img/gif/win16.png" class="button-icon">Windows Binary</a></p>
 <h2>Source Code <img src="/img/gif/planet.gif" alt="file icon" class="inline-icon"></h2>
 <pre class="collapsed">
 <code>
@@ -131,10 +167,14 @@ Last updated: 19 June 2026
 */
 
 #include &lt;stdio.h&gt;
+#include &lt;locale.h&gt;
 #include &lt;stdlib.h&gt;
-#include &lt;ctype.h&gt;
+#include &lt;string.h&gt;
 #include &lt;gmp.h&gt;
 
+// Prototype for single file version 
+static void my_fib(mpz_t result, unsigned long n);
+        
 #ifdef _WIN32
 #include &lt;windows.h&gt;
 static double now_seconds(void)
@@ -142,7 +182,7 @@ static double now_seconds(void)
     LARGE_INTEGER freq, t;
     QueryPerformanceFrequency(&freq);
     QueryPerformanceCounter(&t);
-    return (double) t.QuadPart / (double) freq.QuadPart;
+    return (double)t.QuadPart / (double)freq.QuadPart;
 }
 #else
 #include &lt;time.h&gt;
@@ -150,134 +190,297 @@ static double now_seconds(void)
 {
     struct timespec ts;
     clock_gettime(CLOCK_MONOTONIC, &ts);
-    return (double) ts.tv_sec + (double) ts.tv_nsec / 1e9;
+    return (double)ts.tv_sec + (double)ts.tv_nsec / 1e9;
 }
 #endif
 
+/* mpz_sizeinbase is sometimes one too big,
+ * because of how it uses bits to quickly count digits.
+ * So we make sure it is exact. We compare it
+ * with the smallest number with sz digits (10^(sz-1))
+ * and if it's smaller, we remove one digit from the count.
+ */
+static size_t exact_digits(const mpz_t f)
+{
+    size_t sz = mpz_sizeinbase(f, 10);
+    if (sz <= 1)
+    {
+        return 1;
+    }
+
+    mpz_t p;
+    mpz_init(p);
+    mpz_ui_pow_ui(p, 10, sz - 1);
+    if (mpz_cmp(f, p) < 0)
+    {
+        sz--;
+    }
+    mpz_clear(p);
+    return sz;
+}
+
+static int usage(const char *prog)
+{
+    fprintf(stderr,
+            "fib.c -- Fast Fibonacci number calculator\n"
+            "by Softwave (https://s0ftwave.net/)\n"
+            "usage: %s [-s] [-t] [-d] NUM\n"
+            "  -s, --silent  Don't print output number.\n"
+            "  -t, --time    Print calc time.\n"
+            "  -d, --digits  Print digit count.\n"
+            "Options can be combined and put in any order (ex: -std).\n",
+            prog);
+    return EXIT_FAILURE;
+}
+
 int main(int argc, char *argv[])
 {
-    // Get User Input
-    if (argc < 2 || argc > 3)
-    {
-        printf("usage: %s [-p] NUM\n", argv[0]);
-        return EXIT_FAILURE;
-    }
-
-    int plain = 0;
+    setlocale(LC_NUMERIC, ""); // So we can put commas in the thousands place
+    int showNumber = 1;
+    int showTime = 0;
+    int showDigits = 0;
     char *num_arg = NULL;
 
-    if (argc == 3)
+    // Command line args. --silent, --time, --digits, and the input num.
+    for (int i = 1; i < argc; i++)
     {
-        if (strcmp(argv[1], "-p") == 0 || strcmp(argv[1], "--plain") == 0)
+        const char *arg = argv[i];
+
+        if (strcmp(arg, "--silent") == 0)
         {
-            plain = 1;
+            showNumber = 0;
+        }
+        else if (strcmp(arg, "--time") == 0)
+        {
+            showTime = 1;
+        }
+        else if (strcmp(arg, "--digits") == 0)
+        {
+            showDigits = 1;
+        }
+        else if (arg[0] == '-' && arg[1] != '\0')
+        {
+            // Combining params. Ex: -std
+            for (const char *c = arg + 1; *c != '\0'; c++)
+            {
+                if (*c == 's')
+                {
+                    showNumber = 0;
+                }
+                else if (*c == 't')
+                {
+                    showTime = 1;
+                }
+                else if (*c == 'd')
+                {
+                    showDigits = 1;
+                }
+                else
+                {
+                    fprintf(stderr, "%s: unknown option '-%c'\n", argv[0], *c);
+                    return usage(argv[0]);
+                }
+            }
+        }
+        else if (num_arg == NULL)
+        {
+            num_arg = argv[i];
         }
         else
         {
-            printf("usage: %s [-p] NUM\n", argv[0]);
-            return EXIT_FAILURE;
+            fprintf(stderr, "%s: unexpected argument '%s'\n", argv[0], arg);
+            return usage(argv[0]);
         }
-        num_arg = argv[2];
     }
-    else
+
+    if (num_arg == NULL)
     {
-        num_arg = argv[1];
+        return usage(argv[0]);
     }
 
-    long count = strtol(num_arg, NULL, 10);
+    char *end = NULL;
+    unsigned long count = strtoul(num_arg, &end, 10);
+    if (*end != '\0' || end == num_arg)
+    {
+        fprintf(stderr, "%s: invalid number '%s'\n", argv[0], num_arg);
+        return usage(argv[0]);
+    }
 
-    // Setup GMP
-    mpz_t a, b, p, q;
-    mpz_init_set_ui(a, 1);
-    mpz_init_set_ui(b, 0);
-    mpz_init_set_ui(p, 0);
-    mpz_init_set_ui(q, 1);
+    mpz_t f;
+    mpz_init(f);
 
-    mpz_t tmp;
-    mpz_init(tmp);
-
-    // Start timing
     const double start_time = now_seconds();
-
-    while (count > 0)
-    {
-        if (count % 2 == 0)
-        {
-            mpz_mul(tmp, q, q);
-            mpz_mul(q, q, p);
-            mpz_mul_2exp(q, q, 1);
-            mpz_add(q, q, tmp);
-            mpz_mul(p, p, p);
-            mpz_add(p, p, tmp);
-            count /= 2;
-        }
-        else
-        {
-            mpz_mul(tmp, a, q);
-            mpz_mul(a, a, p);
-            mpz_addmul(a, b, q);
-            mpz_add(a, a, tmp);
-            mpz_mul(b, b, p);
-            mpz_add(b, b, tmp);
-            count -= 1;
-        }
-    }
-
-    // End timing
+    /* We can use the built-in fibonacci function that GMP has,
+    * but I've wanted to make my own. ^_^
+    mpz_initpz_fib_ui(f, count);*/
+    my_fib(f, count);
     const double end_time = now_seconds();
 
-    // Print the result to standard out
-    mpz_out_str(stdout, 10, b);
-    printf("\n");
-
-    // Cleanup
-    mpz_clear(a);
-    mpz_clear(b);
-    mpz_clear(p);
-    mpz_clear(q);
-    mpz_clear(tmp);
-
-    // Print time taken (unless plain mode)
-    if (!plain)
+    // Print the num itself
+    size_t digits = 0;
+    if (showNumber)
     {
-        const double time_taken = end_time - start_time;
-        if (printf("Calculation Time: %lf seconds\n", time_taken) < 0)
+        // mpz_out_str is how many chars were
+        // written out. IE: the digit count.
+        digits = mpz_out_str(stdout, 10, f);
+        printf("\n");
+        if (digits == 0)
         {
             return EXIT_FAILURE;
         }
-        if (fflush(stdout) == EOF)
-        {
-            return EXIT_FAILURE;
-        }
+    }
+    else if (showDigits)
+    {
+        digits = exact_digits(f);
+    }
+
+    mpz_clear(f);
+
+    // Print the input number as the nth Fibonacci number if we're showing stats
+    if ((showDigits || showTime) && printf("\nF(%'lu)\n", count) < 0)
+    {
+        return EXIT_FAILURE;
+    }
+    if (showDigits && printf("Digits: %'zu\n", digits) < 0)
+    {
+        return EXIT_FAILURE;
+    }
+    if (showTime &&
+        printf("Calculation Time: %lf seconds\n", end_time - start_time) < 0)
+    {
+        return EXIT_FAILURE;
+    }
+    if (fflush(stdout) == EOF)
+    {
+        return EXIT_FAILURE;
     }
 
     return EXIT_SUCCESS;
 }
 
+// Calc F(n) via the fast-doubling method.
+static void my_fib(mpz_t result, unsigned long n)
+{
+    if (n < 2)
+    {
+        mpz_set_ui(result, n);
+        return;
+    }
+
+    // a = F(k), b = F(k-1)
+    mpz_t a, b, a2, b2;
+    mpz_init_set_ui(a, 1);
+    mpz_init_set_ui(b, 0);
+    mpz_inits(a2, b2, NULL);
+
+    // We find the largest power of 2 that fits in n
+    unsigned long mask = 1;
+    while (mask <= n / 2)
+    {
+        mask <<= 1;
+    }
+    int k_odd = 1;
+
+    // Loop through n's bits, doubling k and adding 1 if the bit is set.
+    // With a = F(k) and b = F(k-1), we see:
+    // F(2k-1) = F(k)^2 + F(k-1)^2
+    // F(2k+1) = 4F(k)^2 - F(k-1)^2 + 2(-1)^k
+    // F(2k) = F(2k+1) - F(2k-1)
+    // Then keeps F(2k) and F(2k-1) if the bit is 0, or F(2k+1) and F(2k) if the
+    // bit is 1.
+    for (mask >>= 1; mask > 1; mask >>= 1)
+    {
+        mpz_mul(a2, a, a); // F(k)^2
+        mpz_mul(b2, b, b); // F(k-1)^2
+
+        // F(2k-1) = F(k)^2 + F(k-1)^2
+        mpz_add(b, a2, b2);
+
+        // F(2k+1) = 4F(k)^2 - F(k-1)^2 + 2(-1)^k
+        mpz_mul_2exp(a, a2, 2);
+        mpz_sub(a, a, b2);
+        if (k_odd)
+        {
+            mpz_sub_ui(a, a, 2);
+        }
+        else
+        {
+            mpz_add_ui(a, a, 2);
+        }
+
+        // F(2k) = F(2k+1) - F(2k-1)
+        k_odd = (n & mask) != 0;
+        if (k_odd)
+        {
+            mpz_sub(b, a, b); // k is now 2k+1: We keep F(2k+1) and F(2k)
+        }
+        else
+        {
+            mpz_sub(a, a, b); // k is now 2k: We keep F(2k) and F(2k-1)
+        }
+    }
+
+    // The last bit we deal with outside loop
+    if (n & 1)
+    {
+        // F(2k+1) = (2F(k) + F(k-1)) (2F(k) - F(k-1)) + 2(-1)^k
+        mpz_mul_2exp(a2, a, 1);
+        mpz_add(b2, a2, b);
+        mpz_sub(a2, a2, b);
+        mpz_mul(result, a2, b2);
+        if (k_odd)
+        {
+            mpz_sub_ui(result, result, 2);
+        }
+        else
+        {
+            mpz_add_ui(result, result, 2);
+        }
+    }
+    else
+    {
+        // F(2k) = F(k) (F(k) + 2F(k-1))
+        mpz_mul_2exp(b2, b, 1);
+        mpz_add(b2, b2, a);
+        mpz_mul(result, a, b2);
+    }
+
+    mpz_clears(a, b, a2, b2, NULL);
+}
 
 </code>
 </pre>
-<h2>Usage <img src="/img/gif/film3.gif" alt="file icon" class="inline-icon"></h2>
-<p>To run: <code>fib &lt;nth Fibonacci number&gt;</code></p>
-<p>To run without timing: <code>fib -p &lt;nth Fibonacci number&gt;</code></p>
-<h2>Building <img src="/img/gif/sparkles.gif" alt="file icon" class="inline-icon"></h2>
-<p>All require GMP.</p>
-<p>To build on UNIX:
-<code>gcc fib.c -o fib -lgmp -O3</code></p>
-<p>To build for Windows on UNIX: <code>fib x86_64-w64-mingw32-gcc fib.c -o fib.exe -lgmp -O3</code></p>
-<p>To build for MS-DOS (djgpp): <code>gcc fibdos.c -o fibdos.exe -lgmp -O3</code></p>
-<h2>Download <img src="/img/gif/pink file icon.png" alt="file icon" class="inline-icon"></h2>
-<p><a href="https://github.com/Softwave/fib.c" class="button" target="_blank"><img src="/img/gif/science_wm.png" class="button-icon">Download Source</a></p>
-<p><a href="https://drive.google.com/file/d/14J-p6H7frEa7gS3aD4U8B7Q0OuOFCec8/view?usp=drive_link" class="button" target="_blank"><img src="/img/gif/msdos_16x16.png" class="button-icon">MS-DOS Binary</a></p>
-<p><a href="https://drive.google.com/file/d/1Vr-EYO3pyyZrL3iWD0b7l3smiXphdK-K/view?usp=drive_link" class="button" target="_blank"><img src="/img/gif/linux_wm.png" class="button-icon">Linux Binary</a></p>
-<p><a href="https://drive.google.com/file/d/1l2ooZ8hRq6a-OFhQoAofvlRNSS4wOpGw/view?usp=drive_link" class="button" target="_blank"><img src="/img/gif/win16.png" class="button-icon">Windows Binary</a></p>
 <h2>Credits <img src="/img/gif/axolotl2.gif" alt="file icon" class="inline-icon"></h2>
 <p>Uses <a href="https://gmplib.org/">GMP</a> for arbitrary precision arithmetic.</p>
 <p>Originally written by <a href="https://s0ftwave.net/">Softwave</a>.
-Massive speedups by <a href="https://github.com/Francesco146">Francesco146</a>.
+Massive speedups by <a href="https://github.com/Francesco146">Francesco146</a>
 and <a href="https://github.com/LizzyFleckenstein03">LizzyFleckenstein03</a>.</p>
 <p>More additions then by myself (Softwave).</p>
-<p><strong>License:</strong> <a href="https://creativecommons.org/publicdomain/zero/1.0/">Public Domain/CC0</a></p>
+<h2>On YouTube <img src="/img/gif/film3.gif" alt="file icon" class="inline-icon"></h2>
+<p>Featured in YouTube videos with together <strong>more than a million views!</strong></p>
+<p>Note: The latest versions of the program are <strong>far, far faster</strong> than the versions depicted in these videos.</p>
+<p><a href="https://youtu.be/MbIiAr5dt24"><img src="https://img.youtube.com/vi/MbIiAr5dt24/mqdefault.jpg" alt="Computers are fast!"></a></p>
+<h3><a href="https://youtu.be/MbIiAr5dt24">Computers are fast!</a></h3>
+<p><a href="https://youtu.be/cmshJmQ6o90"><img src="https://img.youtube.com/vi/cmshJmQ6o90/mqdefault.jpg" alt="Computers are REALLY fast!"></a></p>
+<h3><a href="https://youtu.be/cmshJmQ6o90">Computers are REALLY fast!</a></h3>
+<h2>News <img src="/img/gif/planet.gif" alt="file icon" class="inline-icon"></h2>
+<p><strong>Coming soon as an iPhone app!</strong> <em>(2027)</em></p>
+<div class="image-gallery">
+	<img
+		src="/img/screens/fibUIScreen1.png"
+		alt="Space scene with a planet and stars"
+		loading="lazy"
+		decoding="async"
+	/>
+	<img
+		src="/img/screens/fibUIScreen2.png"
+		alt="A more blue and purple scene"
+		loading="lazy"
+		decoding="async"
+	/>
+</div>
+<h2>License <img src="/img/gif/sparkles.gif" alt="file icon" class="inline-icon"></h2>
+<p><a href="https://creativecommons.org/publicdomain/zero/1.0/">Public Domain/CC0</a></p>
 <style>
 h2 {
     margin-bottom: 0em;

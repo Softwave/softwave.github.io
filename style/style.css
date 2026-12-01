@@ -1,6 +1,10 @@
 /* Fonts Stuff */
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap');
 
+
+@import url('https://fonts.cdnfonts.com/css/commodore-64-pixelized');
+@import url('https://fonts.cdnfonts.com/css/atari-classic-int');
+
 @font-face {
 	font-family: "5x5";
 	src:url("/fonts/5x5.ttf");
@@ -22,6 +26,7 @@
     src:url("/fonts/DepartureMono-Regular.otf");
 }
 
+
 :root {
 	--color-bg: #5956c8;
 	--color-text: #ffffff;
@@ -30,7 +35,7 @@
   --color-tertriary: #63639c;
 	--color-accent: #9DC6E8; 
 
-	--color-most-dark: #000000;
+	--color-most-dark: #2d2d48;
   --color-second-dark: #112a46;
 	--color-light: #b24d7a;
   --color-panel: #c0c0c0;
@@ -86,7 +91,7 @@ html.use-bat-cursor * {
 
 
 body {
-	font-family: "Departure Mono", "Scientifica", "IBM Plex Mono", monospace;
+	font-family: 'Departure Mono', 'Atari Classic Int' ,'Commodore 64 Pixelized', monospace;
 	margin: auto;
 	line-height: 1.5;
     padding-top: 0em;
@@ -96,11 +101,19 @@ body {
     background: var(--color-bg);
 	color: var(--color-text);
 	font-size: 16px;
+	-webkit-font-smoothing: none;
+  font-smooth: never;
 }
 
 body.no-scroll {
   overflow: hidden;
   position: fixed;
+}
+
+/* Slight cream tint so bold text stands out a touch */
+strong {
+  color: var(--color-accent);
+  font-size: 1.1em;
 }
 
 
@@ -237,6 +250,7 @@ hr {
   color: var(--color-second-dark);
   border: 2px solid var(--color-primary);
   padding: 1px 10px;
+  font-family: "Departure Mono", "Cozette", monospace;
 }
 
 .navbar li a:active {
@@ -509,31 +523,59 @@ input:focus {
 code {
   /* For inline code */
   font-family: "Scientifica", "IBM Plex Mono", monospace;
-  background-color: #63639c;
-  color: #fef3c7;
-  padding: 2px 6px;
-  border: 6px groove #BDBDD8;
-  display: inline-block;
-  font-size:medium;
-  line-height: 0.8;
+  /* Thin version of the web-button panel */
+  background-color: var(--color-primary);
+  color: var(--color-most-dark);
+  padding: 0.15em 0.35em;
+  border: 2px groove var(--color-tertriary);
+  border-radius: 0;
+  display: inline;
+  font-size: medium;
+  line-height: inherit;
+  white-space: nowrap;
 }
 
+/* Inline code is just inline: no collapse button */
 .inline-code-rollup {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25em;
+  display: inline;
 }
 
 .inline-code-toggle {
-  min-width: 1.4em;
-  padding: 0 0.35em;
-  margin: 0;
-  line-height: 1.2;
-  font-size: 0.85em;
+  display: none;
 }
 
 .inline-code-rollup code {
   margin: 0;
+}
+
+/* Markdown tables (ex: flag lists) */
+main table {
+  border: 3px groove var(--color-tertriary);
+  background-color: var(--color-primary);
+  color: var(--color-most-dark);
+  border-spacing: 2px;
+  margin: 0.75em 0;
+}
+
+main th,
+main td {
+  padding: 0.2em 0.7em;
+  text-align: left;
+  border: 1px inset var(--color-tertriary);
+  font-family: "Scientifica", "IBM Plex Mono", monospace;
+}
+
+main th {
+  background-color: var(--color-tertriary);
+  color: var(--color-text);
+  border-style: outset;
+}
+
+/* Inside the table, code doesn't need its own box */
+main td code {
+  background: transparent;
+  border: 0;
+  padding: 0;
 }
 
 .code-block-rollup {
@@ -560,7 +602,10 @@ code {
   position: relative;
 }
 
+pre code,
 .code-block-rollup pre code {
+  /* Keep the classic cream-on-purple look for source blocks */
+  color: #fef3c7;
   border: 0;
   background: transparent;
   padding: 0;
