@@ -1,2 +1,23 @@
 <h1>sw-source</h1>
 <p>Source folder for my new website</p>
+<h2>Adding a program</h2>
+<p>Create <code>programs/&lt;name&gt;.md</code>. It gets a page at <code>/programs/&lt;name&gt;/</code> and is listed on <code>/programs/</code> automatically.
+Only <code>title</code>, <code>description</code> and <code>links</code> are needed; the other fields are left out if missing.</p>
+<pre><code class="language-yaml">---
+title: My Program
+description: One line about what it does.
+year: 2026
+version: &quot;1.0&quot;
+status: archived           # active, finished or archived
+platforms: [Windows, Linux]
+language: C
+requires: SDL2
+license: MIT
+links:
+  - label: Download
+    url: https://example.com/my-program-1.0.zip
+    icon: disc3.gif        # optional, from img/gif
+---
+
+Optional notes, screenshots, build instructions.
+</code></pre>

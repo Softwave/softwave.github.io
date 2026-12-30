@@ -5,7 +5,7 @@
     <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>fib.c</title>
-    <link rel="stylesheet" href="/style/style.css?v=1.6">
+    <link rel="stylesheet" href="/style/style.css?v=1.7">
     <!-- Icons -->
     <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
@@ -95,11 +95,28 @@
 </div>
 
 				<div class="backbtn">
-        			<< <a class="about__back" href="/pages">pages</a>
+        			<< <a class="about__back" href="/programs/">programs</a>
       			</div>
 			</header>
 			<main>
-				<h1>fib.c <img src="/img/gif/purpledolphin.gif" alt="file icon" class="inline-icon"></h1>
+				<h1>fib.c <img src="/img/gif/purpledolphin.gif" alt="" class="inline-icon"></h1>
+
+<table class="program-info">
+	
+	
+	<tr><th>Platforms</th><td>Linux, Windows, MS-DOS</td></tr>
+	<tr><th>Language</th><td>C</td></tr>
+	<tr><th>Requires</th><td>GMP (to build)</td></tr>
+	<tr><th>License</th><td>Public Domain / CC0</td></tr>
+    
+</table>
+<p class="program-links">
+	<a href="https://github.com/Softwave/fib.c" class="button" target="_blank"><img src="/img/gif/science_wm.png" alt="" class="button-icon">Source</a>
+	<a href="https://drive.google.com/file/d/1sYN0X5hVxnfEZobiyXHsx5r253bnV6Pg/view?usp=drive_link" class="button" target="_blank"><img src="/img/gif/msdos_16x16.png" alt="" class="button-icon">MS-DOS</a>
+	<a href="https://drive.google.com/file/d/18uQBKYxPJYYhvzIIds5Tq3at2DT7DxEC/view?usp=drive_link" class="button" target="_blank"><img src="/img/gif/linux_wm.png" alt="" class="button-icon">Linux</a>
+	<a href="https://drive.google.com/file/d/12e7mqJZPFXmRLF5uL7Wom0XfYlXvEQFy/view?usp=drive_link" class="button" target="_blank"><img src="/img/gif/win16.png" alt="" class="button-icon">Windows</a>
+	
+</p>
 <p><strong>Last Updated: 1 December 2026</strong></p>
 <div class="article-image"><img
 	src="/img/fibScreen1.png"
@@ -146,11 +163,6 @@
 <p><strong>Build on UNIX</strong> <em>(requires GMP)</em>: <code>gcc fib.c -o fib -lgmp -O3</code></p>
 <p><strong>Cross-build for Windows from UNIX</strong> <em>(requires w64-mingw32 &amp; mingw64-gmp)</em>: <code>x86_64-w64-mingw32-gcc fib.c -o fib.exe libgmp-10.dll -O3</code></p>
 <p><strong>Build for MS-DOS</strong> <em>(requires djgpp and GMP for it)</em>: <code>gcc fibdos.c -o fibdos.exe -lgmp -O3 -std=gnu99</code></p>
-<h2>Download <img src="/img/gif/pink file icon.png" alt="file icon" class="inline-icon"></h2>
-<p><a href="https://github.com/Softwave/fib.c" class="button" target="_blank"><img src="/img/gif/science_wm.png" class="button-icon">Download Source</a></p>
-<p><a href="https://drive.google.com/file/d/1sYN0X5hVxnfEZobiyXHsx5r253bnV6Pg/view?usp=drive_link" class="button" target="_blank"><img src="/img/gif/msdos_16x16.png" class="button-icon">MS-DOS Binary</a></p>
-<p><a href="https://drive.google.com/file/d/18uQBKYxPJYYhvzIIds5Tq3at2DT7DxEC/view?usp=drive_link" class="button" target="_blank"><img src="/img/gif/linux_wm.png" class="button-icon">Linux Binary</a></p>
-<p><a href="https://drive.google.com/file/d/12e7mqJZPFXmRLF5uL7Wom0XfYlXvEQFy/view?usp=drive_link" class="button" target="_blank"><img src="/img/gif/win16.png" class="button-icon">Windows Binary</a></p>
 <h2>Source Code <img src="/img/gif/planet.gif" alt="file icon" class="inline-icon"></h2>
 <pre class="collapsed">
 <code>
@@ -492,7 +504,8 @@ h2 {
 }
 </style>
 
-				<h4>(C) SOFTWAVE 2026</h4>
+
+				<h4>(C) SOFTWAVE 2027</h4>
 			</main>
 		</div>
 	</body>

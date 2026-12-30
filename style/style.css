@@ -578,6 +578,55 @@ main td code {
   padding: 0;
 }
 
+/* Program archive: index tables and the info box on each program page */
+main td a {
+  color: var(--color-second-dark);
+  border-bottom-color: var(--color-second-dark);
+}
+
+.program-index {
+  width: 100%;
+}
+
+.program-index td {
+  vertical-align: top;
+}
+
+.program-index th:first-child {
+  width: 55%;
+}
+
+.program-index .sort-button {
+  white-space: nowrap;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.program-index th[aria-sort="ascending"] .sort-button::after {
+  content: " ^";
+}
+
+.program-index th[aria-sort="descending"] .sort-button::after {
+  content: " v";
+}
+
+.program-links .button {
+  display: inline-block;
+  padding: 3px 10px;
+}
+
+@media (max-width: 640px) {
+  .program-index th,
+  .program-index td {
+    padding: 0.2em 0.35em;
+  }
+}
+
 .code-block-rollup {
   margin: 0.75em 0;
 }
