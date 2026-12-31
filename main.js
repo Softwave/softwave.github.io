@@ -6,7 +6,7 @@ $(function () {
   const codeBlockSelector = "main pre:has(code)";
   const inlineAnimationMs = 400;
   const blockAnimationMs = 400;
-  const collapsedPreviewLines = 2;
+  const collapsedPreviewLines = 3;
 
     function initBatCursor() {
         const disableBatCursor = $("body").is("[data-disable-bat-cursor='true']");
@@ -45,16 +45,56 @@ $(function () {
         backgroundPosition: "0 0",
       });
 
+      // With this class the body scrolls instead of the window (see style.css), so its
+      // scrollbar is part of the page and the bat can fly over it. Keep the scroll position.
+      const scroller = document.body;
+      const startY = window.scrollY || (history.state && history.state.batScrollY) || 0;
       $("html").addClass("use-bat-cursor");
+      scroller.scrollTop = startY;
 
-      $(document).on("mousemove.batCursor", function (event) {
-        cursorX = event.clientX;
-        cursorY = event.clientY;
+      // Browsers only remember the window's position for Back and reload, so save the body's
+      scroller.addEventListener("scrollend", function () {
+        history.replaceState({ ...history.state, batScrollY: scroller.scrollTop }, "");
+      });
+
+      function moveBat(x, y) {
+        cursorX = x;
+        cursorY = y;
 
         $cursor.css(
           "transform",
           `translate3d(${cursorX - hotspotX}px, ${cursorY - hotspotY}px, 0)`
         );
+      }
+
+      // Browsers send no mousemove while the scrollbar handle is dragged,
+      // so follow the handle instead: it moves in step with the scrolling
+      const scrollButton = 16; // height of an arrow button, as in style.css
+      let grabOffset = null; // how far down the handle it was grabbed; null when not dragging
+
+      function getScrollHandle() {
+        const track = scroller.clientHeight - scrollButton * 2;
+        const height = Math.max(scrollButton, (track * scroller.clientHeight) / scroller.scrollHeight);
+        const scrolled = scroller.scrollTop / (scroller.scrollHeight - scroller.clientHeight);
+        return { top: scrollButton + (track - height) * scrolled, height };
+      }
+
+      $(document).on("mousedown.batCursor", function (event) {
+        const onScrollbar = event.target === scroller && event.clientX >= scroller.clientWidth;
+        const handle = getScrollHandle();
+        const offset = event.clientY - handle.top;
+        grabOffset = onScrollbar && offset >= 0 && offset <= handle.height ? offset : null;
+      });
+
+      scroller.addEventListener("scroll", function () {
+        if (grabOffset !== null) {
+          moveBat(cursorX, getScrollHandle().top + grabOffset);
+        }
+      });
+
+      $(document).on("mousemove.batCursor", function (event) {
+        grabOffset = null;
+        moveBat(event.clientX, event.clientY);
 
         if (!$cursor.is(":visible")) {
           $cursor.show();
@@ -161,7 +201,9 @@ $(function () {
 
   function getCollapsedHeight($pre) {
     const lineHeight = parseFloat($pre.css("line-height")) || 24;
-    return Math.round(lineHeight * collapsedPreviewLines);
+    // Leave room for the border and padding, so the preview still shows some code
+    const frameHeight = $pre.outerHeight() - $pre.height();
+    return Math.round(lineHeight * collapsedPreviewLines + frameHeight);
   }
 
   function collapseCodeBlock($pre) {
@@ -202,7 +244,8 @@ $(function () {
 
   function expandCodeBlock($pre) {
     const currentHeight = $pre.outerHeight();
-    const targetHeight = $pre.get(0).scrollHeight;
+    // scrollHeight leaves out the border
+    const targetHeight = $pre.get(0).scrollHeight + $pre.outerHeight() - $pre.innerHeight();
 
     $pre.removeClass("collapsed");
 

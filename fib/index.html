@@ -5,7 +5,7 @@
     <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>fib.c</title>
-    <link rel="stylesheet" href="/style/style.css?v=1.7">
+    <link rel="stylesheet" href="/style/style.css?v=4.9">
     <!-- Icons -->
     <link rel="icon" type="image/png" href="/img/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
@@ -18,7 +18,7 @@
 
     <!-- Include JQuery -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js" type="text/javascript"></script>
-    <script src="/main.js?v=1.2" type="text/javascript"></script>
+    <script src="/main.js?v=1.4" type="text/javascript"></script>
     
     
     
@@ -35,6 +35,7 @@
     
 
     <meta name="description" content="Blazing fast Fibonacci number finder in C, using the fast doubling method and GMP library. Calculates Fibonacci numbers with millions of digits in seconds.">
+    
     <link rel="canonical" href="https://s0ftwave.net/fib/">
 
     <!-- Open Graph -->
@@ -60,7 +61,7 @@
 	<div class="page">
 			<header>
 				<div class="header">
-	<a href="/" class="header-link"><img class="logo" src="/img/logo.png"></a>
+	<a href="/" class="header-link"><img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASAAAAA+CAYAAACLKMbfAAABbmlDQ1BzUkdCAAAokXWQv0sCcRjGP6dFYYZRDQ0NR1RDaFiB1NKglAXVYAZpLXreaeCP4+4kpDVoFQqiln4N9RfUGjQHQVEE0VxrUUvJxXmCEfku3w/P+31e3vcBRzQr5fQmP+TyhhYJB8XlWFxsecWNi06GcCckXZ1fnI7SsD7vEaz31mfNavzv32pLyboEQiswKamaAcIMMLduqBbvAN1SJpEC4QzwasuxOAh3lp60+cXitM3fFmvRSAgcHYCY/sXJXyxltBw4/EB/LluUavtYl7jl/NIi0Af0ohMhTBCRWaYIEWCECQIE8DHKMCPQwO+v+hcoICJRQKWExhppMhh4ESmiIyOioCEjk6Vk5f83V10ZG7Wnu4PQ/Gya7wPQsg2Vsml+HZlm5RicT3CZr/sLhzD+Ac5yXes/AM8mnF/VteQuXGxBz6Oa0BJVyQk4FAXeTqE9Bl034FqxM6v1OXmA6AbMXcPePgwq4Fn9AWnCZ+fNXIAKAAACmElEQVR4nO3bPW7UQBgGYBvRpaGlT+rQIaJI1BwFcQ5qKsRRcgEE9dZwiDSpTQFGG2fW9ox/Pq/zPF12vfON49nXM7a3qgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgN+qSDx0O903q9evrV0XtDWmaJlkvpa7r2fswpv4SdXPqL9GPnLpr1O9rO2fbufqTskbdVI2t7H9u/axOngqerrmDSAAJoKG2t/IFFEB59V+MbXBs+ORu26f5Z462lq6/RF+j95+/osdBtCX3aVQAjQ2Uy6uL6vLqIuszwPP1cmiDKUFyONw3cy7HllzmlNZf82y39v5HTfW3LnocRJvzmPc2dHtzl/ynfv327tHf7azn96+HJ9tOCaDowR699o7e/5Q1+7SVa0DnMA6i65dKNnQqeLraIOoLoGpCCEV/Afd84EsJoG2Og+j6pZ40NDZ8jnVnRF1zBVCfPd59GNr/iEDaSgC177WvRR6HlD0HUNeUWo8uQpeET1VV1aePP4uKl9YD9uF/cs0VBqnZUGoGdHtz13z/8WFUcm7lOZg9nXlKRc6AcpgBncc4TN4Fa4OhvQOWM8Npt+1bluWED7BfdXU0++mGwvEt+NJl1ucvb6r3b1/31pki+uJbdP21mQHFj4MxzmUc1kOzkTlCqEsAzVd/bQIofhyMcS7jcLCh7oOIU0No7qVXdABE11+bANr2b7Gi7gaXGtXQXCGUGz5bS/7o+gLoad1T2wigdeuW9mN0Z1M/ycgJopKZT3QA5PTj3M48pQTQ8wugnPq5/cjq7KnfhZ0KoqnLregHEXP6IYBia0Uvhdc+VhFjIzyAWn1BtOQF5j4CaB0CSACNsYWxCgAAAAAAAAAAAAAAAAAAAAAAAAAAAABAsD+3Zu2CnwNb6wAAAABJRU5ErkJggg==" width="288" height="62" alt="Softwave" decoding="sync"></a>
 
 	<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">
 	<label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
@@ -99,7 +100,8 @@
       			</div>
 			</header>
 			<main>
-				<h1>fib.c <img src="/img/gif/purpledolphin.gif" alt="" class="inline-icon"></h1>
+				<div class="flower-frame">
+					<h1>fib.c <img src="/img/gif/purpledolphin.gif" alt="" class="inline-icon"></h1>
 
 <table class="program-info">
 	
@@ -498,14 +500,12 @@ h2 {
     margin-bottom: 0em;
     margin-top: 0em;
 }
-
-.button {
-    padding: 6px 10px;
-}
 </style>
 
 
-				<h4>(C) SOFTWAVE 2027</h4>
+					<hr class="crest">
+					<h4 class="copyright">(C) SOFTWAVE 2027</h4>
+				</div>
 			</main>
 		</div>
 	</body>

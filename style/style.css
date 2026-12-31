@@ -1,77 +1,269 @@
-/* Fonts Stuff */
+/* ==========================================================================
+   Softwave stylesheet
+
+   1. Fonts        4. Header & menu   7. Tables        10. Lightbox
+   2. Colours      5. Links           8. Code          11. Home page & footer
+   3. Page & text  6. Buttons & forms 9. Images, video 12. Decorative frames
+   ========================================================================== */
+
+
+/* 1. Fonts
+   ========================================================================== */
+
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap');
-
-
 @import url('https://fonts.cdnfonts.com/css/commodore-64-pixelized');
 @import url('https://fonts.cdnfonts.com/css/atari-classic-int');
 
-@font-face {
-	font-family: "5x5";
-	src:url("/fonts/5x5.ttf");
-}
-@font-face {
-	font-family: "Cozette";
-	src:url("/fonts/CozetteVector.ttf");
-}
-@font-face {
-	font-family: "EditUndo";
-	src:url("/fonts/editundo.ttf");
-}
-@font-face {
-	font-family: "Scientifica";
-	src:url("/fonts/scientifica.ttf");
-}
-@font-face {
-    font-family: "Departure Mono";
-    src:url("/fonts/DepartureMono-Regular.otf");
-}
+@font-face { font-family: "5x5";            src: url("/fonts/5x5.ttf"); }
+@font-face { font-family: "Cozette";        src: url("/fonts/CozetteVector.ttf"); }
+@font-face { font-family: "EditUndo";       src: url("/fonts/editundo.ttf"); }
+@font-face { font-family: "Scientifica";    src: url("/fonts/scientifica.ttf"); }
+@font-face { font-family: "Departure Mono"; src: url("/fonts/DepartureMono-Regular.otf"); }
 
+/* Headings. By coohell. 12px bitmap font: use multiples of 12px so the pixels stay crisp */
+@font-face { font-family: "Quillstead"; src: url("/fonts/Quillstead-Regular.woff"); font-display: swap; }
+
+/* Backup heading font. By Hewett Tsoi (https://www.dafont.com/alagard.font), free with credit.
+   16px bitmap font: use multiples of 16px */
+@font-face { font-family: "Alagard"; src: url("/fonts/alagard.ttf"); font-display: swap; }
 
 :root {
-	--color-bg: #5956c8;
-	--color-text: #ffffff;
-	--color-primary: #A7A6EB;
-	--color-secondary: #b24d7a;
-  --color-tertriary: #63639c;
-	--color-accent: #9DC6E8; 
-
-	--color-most-dark: #2d2d48;
-  --color-second-dark: #112a46;
-	--color-light: #b24d7a;
-  --color-panel: #c0c0c0;
-  --color-panel-dark: #666565;
-  --color-green: #295660;
-  --color-light-border:  #cccbf3;
-  --color-dark-border: #5d5bdb;
- /*#5d5bdb;
-  border: 2px inset #cccbf3;*/
+  --font-body: "Departure Mono", "Atari Classic Int", "Commodore 64 Pixelized", monospace;
+  --font-heading: "Alagard", "Departure Mono", monospace;
+  --font-menu: "Departure Mono", "Cozette", monospace;
+  --font-button: "Cozette", monospace;
+  --font-code: "Scientifica", "IBM Plex Mono", monospace;
 }
 
-.pixel-decor {
+
+/* 2. Colours: every colour on the site is set here
+   ========================================================================== */
+
+:root {
+  /* Page and text */
+  --color-bg: #5956c8;              /* page background */
+  --color-text: #ffffff;            /* body text */
+  --color-text-soft: #e8e0f7;       /* page titles, bold, links, code */
+  --color-text-dark: #33254d;       /* text on light panels */
+
+  /* Panels and edges */
+  --color-panel: #bbaeea;           /* menu, tables, badge box, inline code */
+  --color-plum: #7a5594;            /* table headers, table and menu edges */
+  --color-code: #4f5083;            /* code blocks */
+  --color-edge: #d2bbe4;            /* image frames, form fields */
+  --color-trim: #c8bae2;            /* thin lines inside lace, list arrows, menu hover */
+
+  /* Buttons */
+  --color-button: #675ec9;
+  --color-button-edge: #8080ff;
+  --color-button-pressed: #cdb8e2;
+
+  /* Links and menu */
+  --color-rose: #b24d7a;            /* hover, selected text */
+  --color-link-hover: #322743;      /* hovered links in the page */
+  --color-link-dark: #35205a;       /* links on light panels */
+  --color-menu-pressed: #5d5bdb;
+  --color-menu-pressed-edge: #cccbf3;
+
+  /* Scrollbar: Windows 95 greys */
+  --color-scrollbar: #c0c0c0;             /* buttons and handle */
+  --color-scrollbar-light: #dfdfdf;       /* bevel, light side */
+  --color-scrollbar-dark: #808080;        /* bevel, dark side */
+  --color-scrollbar-dark-edge: #000000;
+
+  /* Bits and pieces */
+  --color-notice: #9dc6e8;          /* .notif */
+  --color-dots: #254e70;            /* .dot-pattern */
+  --color-overlay: rgba(0, 0, 0, 0.82);   /* behind enlarged images */
+  --color-pink: #d196ba;            /* spare: not used yet */
+  --color-roses: #dcc0ee;
+}
+
+
+/* 3. Page & text
+   ========================================================================== */
+
+body {
+  margin: auto;
+  padding: 0 1em;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+  /*background-image: url("/img/floral/wallpaper.png");*/
+}
+
+body.no-scroll {
+  overflow: hidden;
   position: fixed;
-  width: 100%;
-  height: 100%;
-  top: 0;
-  left: 0;
-  z-index: -3;
-  pointer-events: none;
 }
 
-h2 {
-	font-weight: normal;
+.page {
+  margin: auto;
+  max-width: 700px;
 }
 
+h2,
 h4 {
-	font-weight: normal;
+  font-weight: normal;
+}
+
+main h1,
+main h2 {
+  font-family: var(--font-heading);
+  font-weight: normal;
+  line-height: 1.1;
+}
+
+main h1 {
+  font-size: 48px;
+  color: var(--color-text-soft);
+}
+
+main h2 {
+  font-size: 36px;
+}
+
+strong {
+  color: var(--color-text-soft);
+  font-size: 1.1em;
+}
+
+/* Flowery dividers: plain <hr> (or --- in Markdown) is the rose line, and
+   <hr class="garland"> or "crest" are others. The images are in /img/floral */
+hr {
+  height: 30px;
+  margin: 1rem 0;
+  border: 0;
+  background: url("/img/floral/line-roses.png") center no-repeat;
+  image-rendering: pixelated;
+}
+
+/* One small rose, as above the copyright line */
+hr.crest {
+  height: 48px;
+  margin: 4px 0 0;
+  background-image: url("/img/floral/crest-small.png");
+}
+
+hr + h2 {
+  margin-top: 0;
+}
+
+hr.garland {
+  height: 46px;
+  background-image: url("/img/floral/garland-rose.png");
+}
+
+.page ul {
+  margin-block-start: 0;
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.page li::before {
+  content: '>> ';
+}
+
+main li::before {
+  color: var(--color-trim);
 }
 
 .notif {
-	color: var(--color-accent);
+  color: var(--color-notice);
 }
 
+::selection {
+  background-color: var(--color-rose);
+  color: var(--color-text);
+}
+
+/* Windows 95 scrollbar, by dakedres ("dakedres was here ;3") */
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+  background: none;
+}
+
+/* Checkerboard of single pixels, with the page colour showing through */
+::-webkit-scrollbar-track {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 2 2' shape-rendering='crispEdges'%3E%3Cpath stroke='%23c0c0c0' d='M0 0h1M1 1h1'/%3E%3C/svg%3E") 0 0 / 2px;
+  image-rendering: pixelated;
+}
+
+::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-button {
+  width: 16px;
+  height: 16px;
+  background: var(--color-scrollbar) no-repeat 1px 1px;
+  background-size: 16px;
+  box-shadow:
+    inset -1px -1px var(--color-scrollbar-dark-edge),
+    inset 1px 1px var(--color-scrollbar),
+    inset -2px -2px var(--color-scrollbar-dark),
+    inset 2px 2px var(--color-scrollbar-light);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--color-scrollbar);
+}
+
+/* Arrow buttons */
+::-webkit-scrollbar-button:single-button:vertical:decrement {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 16 16' shape-rendering='crispEdges'%3E%3Cpath stroke='%23000000' d='M7 5h1M6 6h3M5 7h5M4 8h7'/%3E%3C/svg%3E");
+}
+
+::-webkit-scrollbar-button:single-button:vertical:increment {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 16 16' shape-rendering='crispEdges'%3E%3Cpath stroke='%23000000' d='M4 5h7M5 6h5M6 7h3M7 8h1'/%3E%3C/svg%3E");
+}
+
+::-webkit-scrollbar-button:single-button:horizontal:decrement {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 16 16' shape-rendering='crispEdges'%3E%3Cpath stroke='%23000000' d='M8 3h1M7 4h2M6 5h3M5 6h4M6 7h3M7 8h2M8 9h1'/%3E%3C/svg%3E");
+}
+
+::-webkit-scrollbar-button:single-button:horizontal:increment {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -0.5 16 16' shape-rendering='crispEdges'%3E%3Cpath stroke='%23000000' d='M6 3h1M6 4h2M6 5h3M6 6h4M6 7h3M6 8h2M6 9h1'/%3E%3C/svg%3E");
+}
+
+/* Keep the page's own scrollbar 2px off the window edge, so its dark side doesn't look
+   cut off. The gap is a clear border, so the very edge of the screen still grabs it */
+body::-webkit-scrollbar:vertical {
+  width: 18px;
+}
+
+body::-webkit-scrollbar-track:vertical,
+body::-webkit-scrollbar-thumb:vertical,
+body::-webkit-scrollbar-button:vertical {
+  border-right: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Firefox can't draw the bevels, so it just gets the greys */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--color-scrollbar) var(--color-bg);
+  }
+}
+
+/* Bat cursor (see main.js) */
 html.use-bat-cursor,
 html.use-bat-cursor * {
   cursor: none !important;
+}
+
+/* Let the body scroll instead of the window, so the bat can fly over the scrollbar */
+html.use-bat-cursor {
+  height: 100%;
+  overflow: hidden;
+}
+
+html.use-bat-cursor body {
+  box-sizing: border-box;
+  height: 100%;
+  overflow: auto;
 }
 
 .bat-cursor {
@@ -90,136 +282,32 @@ html.use-bat-cursor * {
 }
 
 
-body {
-	font-family: 'Departure Mono', 'Atari Classic Int' ,'Commodore 64 Pixelized', monospace;
-	margin: auto;
-	line-height: 1.5;
-    padding-top: 0em;
-    padding-bottom: 1em;
-    padding-left: 1em;
-    padding-right: 1em;
-    background: var(--color-bg);
-	color: var(--color-text);
-	font-size: 16px;
-	-webkit-font-smoothing: none;
-  font-smooth: never;
-}
-
-body.no-scroll {
-  overflow: hidden;
-  position: fixed;
-}
-
-/* Slight cream tint so bold text stands out a touch */
-strong {
-  color: var(--color-accent);
-  font-size: 1.1em;
-}
-
-
-/* Styled hr divider */
-hr {
-  border: 2px;
-  height: 3px;
-  background-image: linear-gradient(to right, rgba(37, 78, 112, 0), rgba(37, 78, 112, 0.75), rgba(37, 78, 112, 0));
-  margin: 2rem 0;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 12px;
-}
-
-::-webkit-scrollbar-track {
-  background: #7b90b5; 
-  border: 1px solid #c2cae8;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #7b90b5;
-  border: 2px solid #B2C3D8;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #6884a0;
-}
-
-
-
-.dot-pattern {
-  position: relative;
-}
-
-.dot-pattern::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: radial-gradient(#254e70 1px, transparent 1px);
-  background-size: 10px 10px;
-  opacity: 0.1;
-  pointer-events: none;
-}
-
-.under-construction {
-  border: 6px groove var(--color-tertriary);
-  padding: 15px;
-  margin: 20px 0;
-  background-color: var(--color-primary);
-	position: relative;
-}
+/* 4. Header & menu
+   ========================================================================== */
 
 .header {
   margin-top: 0.5em;
 }
 
-.nav-toggle {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.nav-toggle-label {
-  display: none;
-  align-items: center;
-  gap: 0.55em;
+/* The logo's link is only as wide as the logo, with none of the usual link styling */
+.header-link,
+.header-link:hover {
+  display: block;
   width: fit-content;
   margin: 0 auto;
-  padding: 6px 14px;
-  border: 2px outset #8a8da5;
-  background-color: var(--color-tertriary);
-  color: var(--color-text);
-  font-family: "Departure Mono", "Cozette", monospace;
-  font-size: 1.05rem;
-  line-height: 1;
-  cursor: pointer;
+  padding: 0;
+  border: 0;
+  background: none;
 }
 
-.nav-toggle:checked + .nav-toggle-label {
-  border: 2px inset #8a8da5;
-  background-color: #9999ad;
-  color: var(--color-most-dark);
-}
-
-.nav-toggle-icon {
+.logo {
   display: block;
-  width: 14px;
-  height: 2px;
-  background: var(--color-text);
-}
-
-.nav-toggle:checked + .nav-toggle-label .nav-toggle-icon {
-  background: var(--color-most-dark);
-}
-
-.nav-toggle-text {
-  letter-spacing: 0.04em;
+  margin: 1em auto 0;
+  border-bottom: 4px solid transparent;
 }
 
 .site-nav {
-    margin-top: 0.2em;
+  margin-top: 0.2em;
 }
 
 .navbar {
@@ -228,16 +316,13 @@ hr {
   justify-content: center;
   align-items: center;
   gap: 0.45em;
-  list-style: none;
-  padding-inline-start: 0;
-  margin: 0px 0px 1em 0px;
-  background-color: var(--color-primary);
-  border: 2px outset var(--color-tertriary);
+  margin: 0 0 1em;
+  background-color: var(--color-panel);
+  border: 2px outset var(--color-roses);
 }
 
 .navbar li {
   text-align: center;
-  margin: 0;
 }
 
 .navbar li::before {
@@ -246,167 +331,160 @@ hr {
 
 .navbar li a {
   display: block;
-  /*font-size: clamp(1rem, 2.8vw, 1.2rem);*/
-  color: var(--color-second-dark);
-  border: 2px solid var(--color-primary);
   padding: 1px 10px;
-  font-family: "Departure Mono", "Cozette", monospace;
+  border: 2px solid var(--color-panel);
+  color: var(--color-link-dark);
+  font-family: var(--font-menu);
 }
 
 .navbar li a:active {
-  color: var(--color-text);
-  background-color: var(--color-dark-border);
-  border: 2px inset var(--color-light-border);
+  color: var(--color-trim);
+  background-color: var(--color-menu-pressed);
+  border: 2px inset var(--color-menu-pressed-edge);
 }
+
+.navbar li a:hover {
+  background-color: var(--color-trim);
+  border-color: var(--color-trim);
+}
+
+/* "<< pages" link */
+.backbtn {
+  margin-bottom: 1em;
+  font-family: "Scientifica";
+  font-size: x-large;
+}
+
+/* The MENU button on phones. Its look comes from the shared button style */
+.nav-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nav-toggle-icon {
+  display: block;
+  width: 14px;
+  height: 2px;
+  background: currentColor;
+}
+
+.nav-toggle-text {
+  letter-spacing: 0.04em;
+}
+
+
+/* 5. Links
+   ========================================================================== */
 
 a {
-	color: var(--color-accent); 
-	border-bottom: 1px dotted var(--color-text);
-	text-decoration: none;
+  color: var(--color-text-soft);
+  border-bottom: 1px dotted var(--color-text-soft);
+  text-decoration: none;
+}
+
+/* Links on light panels */
+main td a {
+  color: var(--color-link-dark);
+  border-bottom-color: var(--color-link-dark);
+}
+
+.badge-link {
+  border: none !important;
+}
+
+/* Buttons are left out, so they keep their own look */
+main a:hover:where(:not(.button)) {
+  color: var(--color-link-hover);
+  border-bottom-color: var(--color-trim);
+}
+
+main td a:hover {
+  color: var(--color-rose);
+  border-bottom-color: var(--color-rose);
+}
+
+/* Only for a real mouse, not touch */
+@media (hover: hover) and (pointer: fine) {
+  a:hover:where(:not(.button)) {
+    background: var(--color-panel);
+    color: var(--color-rose);
+    padding: 2px;
+  }
+
+  main a:hover:not(.button) {
+    border-bottom: none;
+  }
+
+  .navbar li a:hover {
+    color: var(--color-rose);
+    text-decoration: dotted underline;
+  }
+
+  .logo:hover {
+    border-bottom: 4px dashed var(--color-rose);
+  }
+
+  .badge-link:hover {
+    border-bottom: 1px dotted var(--color-text) !important;
+  }
 }
 
 
+/* 6. Buttons & forms
+   ========================================================================== */
 
-
-/* Text selection color */
-::selection {
-  background-color: #005859; 
-  color: #e5e5fd; 
+/* The one button style. Use class="button" on links; <button> gets it automatically */
+button,
+.button,
+.nav-toggle-label {
+  display: inline-block;
+  margin: 0 0 0.45em 0;
+  padding: 6px 20px;
+  border: 2px outset var(--color-button-edge);
+  background-color: var(--color-button);
+  color: var(--color-text);
+  font-family: var(--font-button);
+  font-size: 0.9rem;
+  line-height: normal;
+  cursor: pointer;
 }
 
-
-.backbtn {
- margin: 0px 0px 1em 0px;
-  padding: 0;
-  border: 0;
-  font-size: 1em;
-  font: inherit;
-  vertical-align: baseline;
-  font-size: x-large;
-  font-family: "Scientifica";
+button:active,
+.button:active,
+.nav-toggle:checked + .nav-toggle-label {
+  border: 2px inset var(--color-edge);
+  background-color: var(--color-button-pressed);
+  color: var(--color-text-dark);
 }
 
-
-.page {
-	margin: auto;
-	max-width: 700px;
-
+.nav-toggle-label {
+  display: none;   /* shown on small screens, at the end of this section */
+  align-items: center;
+  gap: 0.55em;
+  width: fit-content;
 }
 
-.base li a {
-	display: inline;
+.button-icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  vertical-align: middle;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
 
-.logo {
-  border-bottom: 4px solid var(--color-bg);
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
-	margin-top: 1em;
-}
-/*.logo:active {
-  border-bottom: 4px dashed var(--color-second-dark);
-  content: url('../img/logoBlackText.png');
-}*/
-
-.dev-badges {
-  flex-wrap: wrap;
-  gap: 0px;
-}
-
-.badge {
-  background-color: var(--accent-color);
-  color: white;
-  font-size: 0.8em;
-  border-radius: 0;
-  /* Pixel corners for badges */
-  clip-path: 
-    polygon(
-      0 var(--pixel-size),
-      var(--pixel-size) var(--pixel-size),
-      var(--pixel-size) 0,
-      calc(100% - var(--pixel-size)) 0,
-      calc(100% - var(--pixel-size)) var(--pixel-size),
-      100% var(--pixel-size),
-      100% calc(100% - var(--pixel-size)),
-      calc(100% - var(--pixel-size)) calc(100% - var(--pixel-size)),
-      calc(100% - var(--pixel-size)) 100%,
-      var(--pixel-size) 100%,
-      var(--pixel-size) calc(100% - var(--pixel-size)),
-      0 calc(100% - var(--pixel-size))
-    );
-}
-
-
-button {
-  background-color: var(--color-tertriary);
-	color: var(--color-text);
-	padding: 6px 20px;
-	border: 2px outset #8a8da5;
-	font-family: "Cozette", monospace;
-  font-size: large;
-  margin-bottom: 0.5em;
-}
-
-button:active {
-  color: var(--color-most-dark);
-  background-color: #9999ad;
-	border: 2px inset #8a8da5;
-}
-
-/*
-button {
-	background-color: var(--color-tertriary);
-	color: var(--color-text);
-	padding: 6px 20px;
-	border: 2px outset #8a8da5;
-	font-family: "Cozette", monospace;
-  font-size: large;
-  margin-bottom: 0.5em;
-}
-  
-
-
-button:active {
-  color: var(--color-most-dark);
-	background-color: #9999ad;
-	border: 2px inset #8a8da5;
-}
-
-button:hover {
-  background-color: var(--color-tertriary);
-	color: var(--color-text);
-	padding: 6px 20px;
-	border: 2px outset #8a8da5;
-	font-family: "Cozette", monospace;
-  font-size: large;
-}
-*/
-
-.button {
-  background-color: var(--color-tertriary);
-	color: var(--color-text);
-	border: 2px outset #8a8da5;
-	font-family: "Cozette", monospace;
-  font-size: large;
-  margin-bottom: 0.5em;
-}
-
-.button:active {
-  color: var(--color-most-dark);
-  background-color: #9999ad;
-	border: 2px inset #8a8da5;
-}
-
-input {
-  border: 2px outset #8a8da5;
-	font-family: "Cozette", monospace;
-  font-size: large;
+input,
+.contact-form textarea {
   padding: 6px 4px;
+  border: 2px outset var(--color-edge);
+  font-family: var(--font-button);
+  font-size: large;
 }
 
-input:focus {
-  border: 2px inset #8a8da5;
+input:focus,
+.contact-form textarea:focus {
+  border: 2px inset var(--color-edge);
   outline: none;
 }
 
@@ -434,38 +512,13 @@ input:focus {
   box-sizing: border-box;
 }
 
-.contact-form textarea.form-control {
-  border: 2px outset #8a8da5;
-  font-family: "Cozette", monospace;
-  font-size: large;
-  padding: 6px 4px;
+.contact-form textarea {
   resize: vertical;
 }
 
-.contact-form textarea.form-control:focus {
-  border: 2px inset #8a8da5;
-  outline: none;
-}
-
 .contact-form .btn-block {
+  display: block;
   width: 100%;
-  display: block;
-}
-
-
-.footerbuttons {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5em;
-  margin-bottom: 0.5em;
-}
-
-.footerbuttons .button {
-  display: block;
-  text-align: center;
-  margin-bottom: 0;
-  padding: 6px 10px;
-  font-size: clamp(0.95rem, 3vw, 1.15rem);
 }
 
 .guestbook-embed {
@@ -474,6 +527,7 @@ input:focus {
   height: clamp(380px, 72vh, 760px);
 }
 
+/* Small screens: menu folds behind the MENU button, forms go to one column */
 @media (max-width: 640px) {
   .nav-toggle-label {
     display: inline-flex;
@@ -491,20 +545,6 @@ input:focus {
   .nav-toggle:checked ~ .site-nav {
     max-height: 80vh;
   }
-/*
-  .navbar {
-    flex-direction: column;
-    align-items: stretch;
-    padding-bottom: 0.35em;
-    background-color: var(--color-panel);
-    border: 2px outset #8a8da5;
-  }
-
-  .navbar li a {
-    width: 100%;
-    box-sizing: border-box;
-  }
-    */
 
   .guestbook-embed {
     height: 78vh;
@@ -516,74 +556,32 @@ input:focus {
 }
 
 
-.header-link {
-  text-decoration: none;
-}
+/* 7. Tables
+   ========================================================================== */
 
-code {
-  /* For inline code */
-  font-family: "Scientifica", "IBM Plex Mono", monospace;
-  /* Thin version of the web-button panel */
-  background-color: var(--color-primary);
-  color: var(--color-most-dark);
-  padding: 0.15em 0.35em;
-  border: 2px groove var(--color-tertriary);
-  border-radius: 0;
-  display: inline;
-  font-size: medium;
-  line-height: inherit;
-  white-space: nowrap;
-}
-
-/* Inline code is just inline: no collapse button */
-.inline-code-rollup {
-  display: inline;
-}
-
-.inline-code-toggle {
-  display: none;
-}
-
-.inline-code-rollup code {
-  margin: 0;
-}
-
-/* Markdown tables (ex: flag lists) */
 main table {
-  border: 3px groove var(--color-tertriary);
-  background-color: var(--color-primary);
-  color: var(--color-most-dark);
-  border-spacing: 2px;
   margin: 0.75em 0;
+  border: 3px groove var(--color-plum);
+  border-spacing: 2px;
+  background-color: var(--color-panel);
+  color: var(--color-text-dark);
 }
 
 main th,
 main td {
   padding: 0.2em 0.7em;
+  border: 1px inset var(--color-plum);
   text-align: left;
-  border: 1px inset var(--color-tertriary);
-  font-family: "Scientifica", "IBM Plex Mono", monospace;
+  font-family: var(--font-code);
 }
 
 main th {
-  background-color: var(--color-tertriary);
-  color: var(--color-text);
   border-style: outset;
+  background-color: var(--color-plum);
+  color: var(--color-text);
 }
 
-/* Inside the table, code doesn't need its own box */
-main td code {
-  background: transparent;
-  border: 0;
-  padding: 0;
-}
-
-/* Program archive: index tables and the info box on each program page */
-main td a {
-  color: var(--color-second-dark);
-  border-bottom-color: var(--color-second-dark);
-}
-
+/* The sortable table on /programs/ */
 .program-index {
   width: 100%;
 }
@@ -596,15 +594,15 @@ main td a {
   width: 55%;
 }
 
+/* Sort buttons look like plain headers */
 .program-index .sort-button {
-  white-space: nowrap;
   margin: 0;
   padding: 0;
   border: 0;
   background: none;
   color: inherit;
   font: inherit;
-  cursor: pointer;
+  white-space: nowrap;
 }
 
 .program-index th[aria-sort="ascending"] .sort-button::after {
@@ -615,11 +613,6 @@ main td a {
   content: " v";
 }
 
-.program-links .button {
-  display: inline-block;
-  padding: 3px 10px;
-}
-
 @media (max-width: 640px) {
   .program-index th,
   .program-index td {
@@ -627,58 +620,111 @@ main td a {
   }
 }
 
+
+/* 8. Code
+   ========================================================================== */
+
+/* Inline code */
+code {
+  padding: 0.15em 0.35em;
+  border: 2px groove var(--color-plum);
+  background-color: var(--color-panel);
+  color: var(--color-text-dark);
+  font-family: var(--font-code);
+  font-size: medium;
+  white-space: nowrap;
+}
+
+/* Inside a table, code doesn't need its own box */
+main td code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+/* main.js adds a toggle to inline code; it isn't wanted */
+.inline-code-toggle {
+  display: none;
+}
+
+/* Code blocks */
+main pre,
+.code-block-rollup pre {
+  padding: 12px 14px;
+  border: 14px solid transparent;
+  border-image: url("/img/borders/thingybroider.png") 14 / 14px / 0 round;
+  background-color: var(--color-code);
+  background-clip: padding-box;
+  box-shadow: inset 0 0 0 2px var(--color-trim);
+}
+
+pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-soft);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* main.js wraps each block in this, with an Expand button */
 .code-block-rollup {
   margin: 0.75em 0;
 }
 
-.code-block-toggle {
-  margin: 0 0 0.45em 0;
-  font-size: 0.9em;
-}
-
 .code-block-rollup pre {
-  margin: 0;
-  padding-left: 0.75em;
-  padding-right: 0.75em;
-  padding-bottom: 0px;
-  border: 6px groove #BDBDD8;
-  background-color: #63639c;
-  color: #fef3c7;
+  position: relative;
+  box-sizing: border-box;
   width: min(100%, 80ch);
   max-width: 100%;
-  box-sizing: border-box;
+  margin: 0;
   overflow-x: auto;
-  position: relative;
-}
-
-pre code,
-.code-block-rollup pre code {
-  /* Keep the classic cream-on-purple look for source blocks */
-  color: #fef3c7;
-  border: 0;
-  background: transparent;
-  padding: 0;
-  white-space: pre-wrap;
-  overflow-wrap: break-word;
-  word-break: normal;
+  color: var(--color-text-soft);
 }
 
 .code-block-rollup pre.collapsed {
   overflow: hidden;
 }
 
+/* Fade at the bottom of collapsed code. It draws its own bottom line, so text can't cover it */
 .code-block-rollup pre.collapsed::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
+  left: 2px;
+  right: 2px;
   bottom: 0;
   height: 1.2em;
-  background: linear-gradient(transparent, #63639c);
+  border-bottom: 2px solid var(--color-trim);
+  background: linear-gradient(transparent, var(--color-plum));
   pointer-events: none;
 }
 
 
+/* 9. Images & video
+   ========================================================================== */
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Everything that gets the grooved picture frame */
+.article-image,
+.image-gallery img,
+.image-gallery iframe,
+.image-lightbox-content,
+iframe[src*="youtube.com/embed"],
+iframe[src*="youtube-nocookie.com/embed"] {
+  border: 6px groove var(--color-edge);
+}
+
+.article-image {
+  display: flex;
+  justify-content: center;
+  width: fit-content;
+  margin: 1em auto;
+}
 
 .video-class {
   display: flex;
@@ -686,61 +732,39 @@ pre code,
   margin: 1em 0;
 }
 
+.image-gallery iframe,
 iframe[src*="youtube.com/embed"],
 iframe[src*="youtube-nocookie.com/embed"] {
   display: block;
+  box-sizing: border-box;
   width: min(100%, 560px);
   max-width: 100%;
-  aspect-ratio: 16 / 9;
   height: auto;
   margin: 1em auto;
-  border: 6px groove #BDBDD8;
-  box-sizing: border-box;
-}
-
-
-.article-image {
-  display: flex;
-  justify-content: center;
-  margin: 1em auto;
-  border: 6px groove #BDBDD8;
-  width: fit-content;
+  aspect-ratio: 16 / 9;
 }
 
 .image-gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.8em;
-  margin: 1em 0;
   align-items: start;
+  margin: 1em 0;
 }
 
-.image-gallery img {
-  display: block;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  border: 6px groove #BDBDD8;
-  align-self: start;
-  line-height: 0;
-}
-
-.image-gallery iframe {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  aspect-ratio: 16 / 9;
-  height: auto;
-  margin: 0;
-  border: 6px groove #BDBDD8;
-  box-sizing: border-box;
-}
-
+.image-gallery img,
+.image-gallery iframe,
 .image-gallery .video-class,
 .image-gallery .video-class-left {
   display: block;
   width: 100%;
   margin: 0;
+}
+
+.image-gallery img {
+  align-self: start;
+  padding: 0;
+  line-height: 0;
 }
 
 @media (max-width: 640px) {
@@ -749,15 +773,14 @@ iframe[src*="youtube-nocookie.com/embed"] {
   }
 }
 
-html.lightbox-open {
+
+/* 10. Lightbox: click an image to enlarge it (see main.js)
+   ========================================================================== */
+
+html.lightbox-open,
+html.lightbox-open body {
   overflow: hidden;
 }
-
-/* body.lightbox-scroll-lock {
-  position: fixed;
-  width: 100%;
-  overflow-y: scroll;
-}*/
 
 .image-lightbox-trigger {
   cursor: zoom-in;
@@ -768,22 +791,22 @@ html.lightbox-open {
   inset: 0;
   display: grid;
   place-items: center;
+  align-content: center;
   padding: 2rem;
-  background: rgba(0, 0, 0, 0.82);
+  background: var(--color-overlay);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.2s ease, visibility 0.2s ease;
-  z-index: 10000;
-  align-content: center;
   touch-action: none;
   overscroll-behavior: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+  z-index: 10000;
 }
 
+/* Avoids some weird scaling issues on mobile */
 @media (max-width: 640px) {
-  /* If the screen is small, we don't need to use flexbox for centering the image, and can just use block display. This also prevents some weird scaling issues on mobile. */
   .image-lightbox {
-    display:block;
+    display: block;
   }
 }
 
@@ -795,162 +818,287 @@ html.lightbox-open {
 }
 
 .image-lightbox-content {
-  max-width: 100%;
-  max-height: 86vh;
   width: auto;
   height: auto;
-  border: 6px groove #BDBDD8;
-  background: var(--color-tertriary);
+  max-width: 100%;
+  max-height: 86vh;
+  background: var(--color-plum);
 }
 
 .image-lightbox-caption {
+  max-width: min(92vw, 1200px);
   margin: 0.6rem 0 0;
   color: var(--color-text);
   text-align: center;
-  max-width: min(92vw, 1200px);
 }
 
 .image-lightbox-close {
   position: fixed;
   top: 1rem;
   right: 1rem;
-  left: auto;
-  bottom: auto;
-  transform: none;
-  margin: 0;
   min-width: 2.2rem;
-  line-height: 1;
+  margin: 0;
   font-size: 1.4rem;
+  line-height: 1;
   z-index: 10001;
 }
 
-img {
-  max-width: 100%;
-  height: auto;
+
+/* 11. Home page & footer
+   ========================================================================== */
+
+/* Badge box. The lace is 14px but its inner 2px are empty, so the border is 12px
+   to let the panel colour meet the lace */
+.under-construction {
+  position: relative;
+  margin: 20px 0;
+  padding: 17px;
+  border: 12px solid transparent;
+  border-image: url("/img/borders/broider.png") 14 / 14px / 0 round;
+  background-color: var(--color-panel);
+  background-clip: padding-box;
+  box-shadow: inset 0 0 0 2px var(--color-trim);
 }
 
-
-main ul,
-article ul,
-.page ul {
-  margin-block-start: 0px;
-  list-style: none;
-  padding-inline-start: 0px;
+.badge {
+  color: white;
+  font-size: 0.8em;
 }
 
-main li::before,
-article li::before,
-.page li::before {
-  content: '>> ';
+/* Copyright line */
+.copyright {
+  margin: 1.5em 0 0;
+  text-align: center;
 }
 
-
-.badge-link {
-    text-decoration: none;
-    border: none!important;
+.crest + .copyright {
+  margin-top: 8px;
 }
 
-
-.retro-button {
-  display: inline-block;
-  padding: 5px 15px;
-  background: #63639c;
-  color: #ffffff;
-  text-decoration: none;
-  font-family: "Cozette", monospace;
-  font-size: 14px;
-  border-top: 2px solid #ffffff;
-  border-left: 2px solid #ffffff;
-  border-right: 2px solid #808080;
-  border-bottom: 2px solid #808080;
+.copyright::before,
+.copyright::after {
+  color: var(--color-trim);
 }
 
+.copyright::before {
+  content: "~*~ ";
+}
 
-@media (hover: hover) and (pointer: fine) {
-  .navbar li a:hover {
-    background: var(--color-primary);
-    color: var(--color-secondary);
-    padding: 1px 10px;
-    text-decoration: dotted underline;
-  }
+.copyright::after {
+  content: " ~*~";
+}
 
-  a:hover {
-    background: var(--color-primary);
-    color: var(--color-secondary);
-  }
-
-  main a:hover:not(.button) {
-    border-bottom: none;
-  }
-
-  .logo:hover {
-    border-bottom: 4px dashed var(--color-secondary);
-    padding-bottom: 0px;
-  }
-
-  button:hover {
-    background-color: var(--color-tertriary);
-    color: var(--color-text);
-    font-family: "Cozette", monospace;
-  }
-
-  .button:hover {
-    background-color: var(--color-tertriary);
-    color: var(--color-text);
-    font-family: "Cozette", monospace;
-  }
-
-  .header-link a:hover {
-    text-decoration: none;
-    color: var(--color-secondary);
-  }
-
-  .badge-link:hover {
-    border-bottom: 1px dotted var(--color-text) !important;
+/* No room for the squiggles between the flowers on phones */
+@media (max-width: 640px) {
+  .copyright::before,
+  .copyright::after {
+    display: none;
   }
 }
 
-/*.retro-button:hover {
-        border-bottom: 2px solid #808080!important;
-        background: var(--color-primary);
-        color: var(--color-secondary);
-    }
-        .retro-button:hover {
-    border-bottom: 2px solid #808080!important;
-    background: var(--color-primary);
-    color: var(--color-secondary);
-}
-        */
 
- @media (hover: hover) and (pointer: fine) {
-    .retro-button:hover {
-        border-bottom: 2px solid #808080!important;
-        background: var(--color-primary);
-        color: var(--color-secondary);
-    }
-}
+/* 12. Decorative frames: wrap any content in <div class="...">
+   ========================================================================== */
 
-.retro-button:active {
-    border-top: 2px solid #808080;
-    border-left: 2px solid #808080;
-    border-right: 2px solid #ffffff;
-    border-bottom: 2px solid #ffffff;
-    border: 2px inset #8a8da5;
+/* Lace borders. One class does it all: <div class="vines">...</div>
+   To add one: put the image in /img/borders, add a line that sets --lace, and add its
+   class to the size group that matches the image. Any name with "broider" in it gets
+   the spacing below; other names need adding to it */
+.broider        { --lace: url("/img/borders/broider.png"); }
+.vines          { --lace: url("/img/borders/vines.png"); }
+.thingybroider  { --lace: url("/img/borders/thingybroider.png"); }
+.seeyou         { --lace: url("/img/borders/seeyou.png"); }
+.fancy_broider  { --lace: url("/img/borders/fancy-broider.png"); }
+.neatbroider_1  { --lace: url("/img/borders/neatbroider-1.png"); }   /* small */
+.neatbroider_2  { --lace: url("/img/borders/neatbroider-2.png"); }   /* medium */
+.neatbroider_3  { --lace: url("/img/borders/neatbroider-3.png"); }   /* large */
+
+/* Space around and inside the border */
+[class*="broider"],
+.vines,
+.seeyou {
+  margin: 1em 0;
+  padding: 16px;
 }
 
-
-
-.button-icon {
-    width: 16px;
-    height: 16px;
-    vertical-align: middle;
-    margin-right: 8px;
-    image-rendering: pixelated;
-    image-rendering: crisp-edges;
+/* The padding is enough on its own, so drop the outer margins of what's inside */
+:is([class*="broider"], .vines, .seeyou) > :first-child {
+  margin-top: 0;
 }
 
-/*
-* {
-  outline: 1px solid red;
-}*/
+:is([class*="broider"], .vines, .seeyou) > :last-child {
+  margin-bottom: 0;
+}
 
+/* 21px images */
+.seeyou,
+.fancy_broider,
+.neatbroider_1 {
+  border: 7px solid;
+  border-image: var(--lace) 7 / 7px / 0 round;
+}
+
+/* 42px images */
+.broider,
+.vines,
+.thingybroider,
+.neatbroider_2 {
+  border: 14px solid;
+  border-image: var(--lace) 14 / 14px / 0 round;
+}
+
+/* 84px images */
+.neatbroider_3 {
+  border: 28px solid;
+  border-image: var(--lace) 28 / 28px / 0 round;
+}
+
+.wildflower {
+  margin: 1em 0;
+  padding: 35px;
+  border: medium solid transparent;
+  border-image: url("/img/borders/wildflower.png") 35 29 34 29 / 35px 29px 34px 29px round;
+  image-rendering: pixelated;
+}
+
+.wigglebroider {
+    border-image: url("/img/borders/wiggle2.png") 35 29 34 29 / 35px 29px 34px 29px round;
+    border-width:  28px;
+    border-style:  solid;
+}
+
+/* Rose corners draped around a list. They're backgrounds, so they never cover it.
+   Use one class: rose-frame, or rose-frame-2 to rose-frame-6 for other colours */
+[class*="rose-frame"] {
+  margin: 1em 0;
+  padding: 68px 0;
+  background-repeat: no-repeat;
+  background-position: left top, right top, left bottom, right bottom;
+}
+
+[class*="rose-frame"] > table,
+[class*="rose-frame"] > ul {
+  margin: 0;
+}
+
+/* With room to spare, let the vines hang down outside the edges */
+@media (min-width: 800px) {
+  [class*="rose-frame"] {
+    margin: 1em -40px;
+    padding: 44px 40px;
+  }
+
+  [class*="rose-frame"] > ul {
+    margin: 0 16px;
+  }
+}
+
+/* Image order: top left, top right, bottom left, bottom right */
+.rose-frame {     /* lavender */
+  background-image: url("/img/gif/div1.png"), url("/img/gif/div2.png"), url("/img/gif/div3.png"), url("/img/gif/div4.png");
+}
+
+.rose-frame-2 {   /* pink */
+  background-image: url("/img/gif/div5.png"), url("/img/gif/div6.png"), url("/img/gif/div7.png"), url("/img/gif/div8.png");
+}
+
+.rose-frame-3 {   /* black */
+  background-image: url("/img/gif/div9.webp"), url("/img/gif/div10.webp"), url("/img/gif/div11.webp"), url("/img/gif/div12.webp");
+}
+
+.rose-frame-4 {   /* white */
+  background-image: url("/img/gif/div13.webp"), url("/img/gif/div14.webp"), url("/img/gif/div15.webp"), url("/img/gif/div16.webp");
+}
+
+.rose-frame-5 {   /* brown (files are numbered in a different order) */
+  background-image: url("/img/gif/div17.png"), url("/img/gif/div20.png"), url("/img/gif/div18.png"), url("/img/gif/div19.png");
+}
+
+.rose-frame-6 {   /* orange */
+  background-image: url("/img/gif/div21.png"), url("/img/gif/div22.png"), url("/img/gif/div23.png"), url("/img/gif/div24.png");
+}
+
+/* A vine down the left of a list: <ul class="vine-list">
+   When the list is long enough, another whole vine appears underneath */
+.page .vine-list {
+  padding-left: 48px;
+  background: url("/img/floral/vine.png") left top / 36px repeat-y;
+  background-repeat: no-repeat space;
+  image-rendering: pixelated;
+}
+
+/* With room to spare, it hangs outside, so the list keeps its full width */
+@media (min-width: 860px) {
+  .page .vine-list {
+    margin-left: -48px;
+    padding-left: 48px;
+    background-size: auto 50%;
+  }
+}
+
+/* Roses wrapped around the bottom corners of anything: <div class="flower-frame">
+   They're backgrounds, so they never cover it. The bottom padding is room for the roses */
+.flower-frame {
+  margin: 1em -16px;
+  padding: 0 16px 64px;
+  background:
+    url("/img/floral/corner-bottom-left.png") left bottom / 56px no-repeat,
+    url("/img/floral/corner-bottom-right.png") right bottom / 77px no-repeat;
+}
+
+/* With room to spare, use full-size sprays that climb up the outside */
+@media (min-width: 860px) {
+  .flower-frame {
+      margin: 0px -56px;
+    padding: 0 56px 88px;
+    background-size: auto;
+  }
+}
+
+/* If the copyright line is inside, it sits between the roses instead of above them */
+.flower-frame:has(> .copyright) {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Page overlays (not used at the moment) */
+.pixel-decor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -3;
+  pointer-events: none;
+}
+
+.dot-pattern {
+  position: relative;
+}
+
+.dot-pattern::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(var(--color-dots) 1px, transparent 1px);
+  background-size: 10px 10px;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+
+.pixel-divider {
+  border: none; /* Removes the default <hr> line */
+  width: 100%;
+  height: 16px; /* Match this to your image's exact height */
+
+  background-image: url("/img/div/65.gif");
+  background-repeat: repeat-x;
+  background-position: center;
+
+  /* Optional: keeps pixel art or small GIFs sharp on high-DPI screens */
+  image-rendering: pixelated;
+}

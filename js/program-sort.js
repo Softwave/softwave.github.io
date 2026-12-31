@@ -1,4 +1,5 @@
-// Click "Program" or "Year" on /programs/ to sort; click again to reverse.
+// Click a column header on /programs/ to sort; click again to reverse.
+// To add a column: <th data-sort="key"> plus data-key="..." on each row.
 // Without JS the table is just A-Z.
 (function () {
   const table = document.querySelector(".program-index");
@@ -16,8 +17,8 @@
 
     button.addEventListener("click", function () {
       const current = th.getAttribute("aria-sort");
-      // Names start A-Z, years start newest first
-      const ascending = current ? current === "descending" : key === "name";
+      // Text starts A-Z, years start newest first
+      const ascending = current ? current === "descending" : key !== "year";
       headers.forEach((h) => h.removeAttribute("aria-sort"));
       th.setAttribute("aria-sort", ascending ? "ascending" : "descending");
 
@@ -26,9 +27,9 @@
       Array.from(body.rows)
         .sort(function (a, b) {
           if (key === "name") return dir * byName(a, b);
-          const ya = Number(a.dataset.year), yb = Number(b.dataset.year);
-          if (!ya || !yb) return (!ya - !yb) || byName(a, b); // no year: always last
-          return dir * (ya - yb) || byName(a, b);
+          const va = a.dataset[key], vb = b.dataset[key];
+          if (!va || !vb) return (!va - !vb) || byName(a, b); // blank: always last
+          return dir * va.localeCompare(vb, "en", { numeric: true }) || byName(a, b);
         })
         .forEach((row) => body.appendChild(row));
     });

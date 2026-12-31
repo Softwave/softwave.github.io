@@ -1,0 +1,45 @@
+{
+ "_about": "Sprite Font property values per sheet. Character set / Spacing data name the file whose whole content goes into that property. x_shift_px: every glyph sits this many px right of the pen so a left overhang fits in its cell (whole lines shift, spacing is exact).",
+ "sheets": {
+  "Quillstead-Regular_1x.png": {
+   "Character width": 10,
+   "Character height": 12,
+   "Character set": "Quillstead_charset.txt",
+   "Spacing data": "Quillstead-Regular_1x_spacing.json",
+   "Character spacing": 0,
+   "Line height": 3,
+   "columns": 16,
+   "x_shift_px": 0
+  },
+  "Quillstead-Regular_2x.png": {
+   "Character width": 20,
+   "Character height": 24,
+   "Character set": "Quillstead_charset.txt",
+   "Spacing data": "Quillstead-Regular_2x_spacing.json",
+   "Character spacing": 0,
+   "Line height": 6,
+   "columns": 16,
+   "x_shift_px": 0
+  },
+  "Quillstead-Italic_1x.png": {
+   "Character width": 14,
+   "Character height": 12,
+   "Character set": "Quillstead_charset.txt",
+   "Spacing data": "Quillstead-Italic_1x_spacing.json",
+   "Character spacing": 0,
+   "Line height": 3,
+   "columns": 16,
+   "x_shift_px": 1
+  },
+  "Quillstead-Italic_2x.png": {
+   "Character width": 28,
+   "Character height": 24,
+   "Character set": "Quillstead_charset.txt",
+   "Spacing data": "Quillstead-Italic_2x_spacing.json",
+   "Character spacing": 0,
+   "Line height": 6,
+   "columns": 16,
+   "x_shift_px": 2
+  }
+ }
+}
