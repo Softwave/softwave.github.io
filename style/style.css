@@ -14,6 +14,11 @@
 @import url('https://fonts.cdnfonts.com/css/commodore-64-pixelized');
 @import url('https://fonts.cdnfonts.com/css/atari-classic-int');
 
+
+/* Silkscreen-Regular.ttf */
+@font-face { font-family: "scientifica"; src: url("/fonts/scientifica.ttf"); }
+@font-face { font-family: "scientifica, Bold"; src: url("/fonts/scientificaBold.ttff"); }
+
 @font-face { font-family: "5x5";            src: url("/fonts/5x5.ttf"); }
 @font-face { font-family: "Cozette";        src: url("/fonts/CozetteVector.ttf"); }
 @font-face { font-family: "EditUndo";       src: url("/fonts/editundo.ttf"); }
@@ -28,7 +33,7 @@
 @font-face { font-family: "Alagard"; src: url("/fonts/alagard.ttf"); font-display: swap; }
 
 :root {
-  --font-body: "Departure Mono", "Atari Classic Int", "Commodore 64 Pixelized", monospace;
+  --font-body: "scientifica" ,"Departure Mono", "Atari Classic Int", "Commodore 64 Pixelized", monospace;
   --font-heading: "Alagard", "Departure Mono", monospace;
   --font-menu: "Departure Mono", "Cozette", monospace;
   --font-button: "Cozette", monospace;
@@ -41,9 +46,10 @@
 
 :root {
   /* Page and text */
-  --color-bg: #5956c8;              /* page background */
-  --color-text: #ffffff;            /* body text */
-  --color-text-soft: #e8e0f7;       /* page titles, bold, links, code */
+  --color-bg: #4e4bb5;              /* page background */
+  --color-text: #f1ebfc;            /* body text */
+  --color-text-link: #b8fec8;
+  --color-text-soft: #f1ebfc;       /* page titles, bold, links, code */
   --color-text-dark: #33254d;       /* text on light panels */
 
   /* Panels and edges */
@@ -89,7 +95,7 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: 22px;
   line-height: 1.5;
   -webkit-font-smoothing: none;
   font-smooth: never;
@@ -300,10 +306,14 @@ html.use-bat-cursor body {
   background: none;
 }
 
+/* Banner in a broider frame. The image is 672x168 so that, with the 14px border, it fills
+   the 700px page and the border pattern repeats a whole number of times */
 .logo {
   display: block;
-  margin: 1em auto 0;
-  border-bottom: 4px solid transparent;
+  box-sizing: border-box;
+  margin: 1em auto 8px;
+  border: 14px solid transparent;
+  border-image: url("/img/borders/broider.png") 14 / 14px / 0 round;
 }
 
 .site-nav {
@@ -335,6 +345,7 @@ html.use-bat-cursor body {
   border: 2px solid var(--color-panel);
   color: var(--color-link-dark);
   font-family: var(--font-menu);
+  font-size: 16px;
 }
 
 .navbar li a:active {
@@ -378,8 +389,8 @@ html.use-bat-cursor body {
    ========================================================================== */
 
 a {
-  color: var(--color-text-soft);
-  border-bottom: 1px dotted var(--color-text-soft);
+  color: var(--color-text-link);
+  border-bottom: 1px dotted var(--color-text-link);
   text-decoration: none;
 }
 
@@ -422,7 +433,7 @@ main td a:hover {
   }
 
   .logo:hover {
-    border-bottom: 4px dashed var(--color-rose);
+    filter: brightness(1.08);
   }
 
   .badge-link:hover {
